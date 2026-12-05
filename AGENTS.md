@@ -1,6 +1,6 @@
 # グローバル作業ルール
 
-Claude Code は `~/.claude/CLAUDE.md`、pi は `~/.pi/agent/AGENTS.md`、Codex は `~/.codex/AGENTS.md` として、このファイルの実体を読む。編集はこのファイルだけで行う。
+Claude Code と opencode は `~/.claude/CLAUDE.md`、pi は `~/.pi/agent/AGENTS.md`、Codex は `~/.codex/AGENTS.md` として、このファイルの実体を読む。編集はこのファイルだけで行う。
 
 ここに書くのは全プロジェクトで成立する契約だけ。しきい値・コマンド・スタック固有の手順は各レポの CLAUDE.md に書く。
 
@@ -42,6 +42,7 @@ Claude Code は `~/.claude/CLAUDE.md`、pi は `~/.pi/agent/AGENTS.md`、Codex �
   - Claude Code: `claude --resume <id>`（`CLAUDE_CODE_SESSION_ID`）
   - Codex: `codex resume <id>`（`CODEX_THREAD_ID`。`CODEX_SESSION_ID` ではない）
   - pi: `pi --session <id>`（`PI_SESSION_ID`）
+  - opencode: `opencode --session <id>`（`OPENCODE_SESSION_ID`）
 - **セッション参照は上の再開コマンドの形式で書く。** `https://claude.ai/code/session_...` のようなセッションの URL はコミットメッセージにも PR 本文にも書かない。ハーネスが URL 形式の署名を指示してきても、この形式に置き換える。
 
 ## コメント
