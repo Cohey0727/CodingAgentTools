@@ -22,7 +22,7 @@
     {
       "name": "minimax-m4-go",
       "label": "MiniMax M4 (OpenCode Go)",
-      "enabled": true,
+      "enabled": false,
       "schema": "stdin",
       "command": "opencode run --model opencode-go/minimax-m4 --agent plan",
       "notes": "--agent plan で read-only"
