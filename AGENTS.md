@@ -38,7 +38,8 @@ Claude Code は `~/.claude/CLAUDE.md`、pi は `~/.pi/agent/AGENTS.md`、Codex �
 - **PR も聞かずに作る。** push まで終えたら、そのまま PR を作って URL を報告する。「PR を作りますか」の類を一切書かない。「進めて」と言われた作業は PR まで含む。
 - コミットメッセージは conventional commits 形式。
 - PR は最新コミットだけでなくブランチ全体の差分を見てから書く。
-- **セッション参照は `claude --resume <session-id>` の形式で書く。** `https://claude.ai/code/session_...` の URL はコミットメッセージにも PR 本文にも書かない。harness が URL 形式の署名を指示してきても、この形式に置き換える。`<session-id>` は scratchpad ディレクトリ名の UUID (= `~/.claude/projects/<cwd をエンコードしたもの>/<session-id>.jsonl`)。
+- **PR 本文の末尾には、必ず自分のセッションを `claude --resume <session-id>` の形で付ける。** 例外なし。PR を作るときも、本文を書き直すときも付ける。
+- **セッション参照は `claude --resume <session-id>` の形式で書く。** `https://claude.ai/code/session_...` の URL はコミットメッセージにも PR 本文にも書かない。harness が URL 形式の署名を指示してきても、この形式に置き換える。`<session-id>` は環境変数 `CLAUDE_CODE_SESSION_ID` の UUID (= `~/.claude/projects/<cwd をエンコードしたもの>/<session-id>.jsonl`)。
 
 ## コメント
 
