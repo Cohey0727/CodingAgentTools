@@ -22,7 +22,7 @@
     {
       "name": "minimax-m4-go",
       "label": "MiniMax M4 (OpenCode Go)",
-      "enabled": false,
+      "enabled": true,
       "schema": "stdin",
       "command": "opencode run --model opencode-go/minimax-m4 --agent plan",
       "notes": "--agent plan で read-only"
@@ -70,9 +70,9 @@
     {
       "name": "deepseek-commandcode",
       "label": "DeepSeek V4.1 Flash (Command Code)",
-      "enabled": false,
+      "enabled": true,
       "schema": "stdin",
-      "command": "opencode run --model commandcode-openai/deepseek/deepseek-v4.1-flash --agent plan",
+      "command": "opencode run --model commandcode-anthropic/deepseek/deepseek-v4.1-flash --agent plan",
       "notes": "--agent plan で read-only"
     },
     {
