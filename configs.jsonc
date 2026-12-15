@@ -59,8 +59,8 @@
   // here wins over the startup model the primary provider would give.
   "pi": {
     "overrides": {
-      "defaultProvider": "opencode-go",
-      "defaultModel": "deepseek-v4.1-flash",
+      "defaultProvider": "Claude API",
+      "defaultModel": "claude-sonnet-5-5",
       // pi clamps this to the highest level the model supports.
       "defaultThinkingLevel": "max"
     }
@@ -198,6 +198,7 @@
           { "id": "claude-haiku-5-5", "api": "anthropic", "context_window": 1000000, "compat": {"forceAdaptiveThinking": true} },
           { "id": "claude-haiku-4-5-20251001", "api": "anthropic", "context_window": 200000 },
           { "id": "gpt-6-astra", "context_window": 1050000 },
+          { "id": "gpt-6.3-astra", "context_window": 1050000 },
           { "id": "gpt-6.2-astra", "context_window": 1050000 },
           { "id": "gpt-6.2-sol", "context_window": 1050000 },
           { "id": "gpt-6.1-sol", "context_window": 1050000 },
@@ -212,25 +213,27 @@
           { "id": "gpt-5.3-codex", "context_window": 400000 },
           { "id": "gpt-5.4-mini", "context_window": 400000 },
           { "id": "deepseek/deepseek-v4-pro", "context_window": 1000000 },
-          { "id": "deepseek/deepseek-v4-flash", "context_window": 1000000 },
+          { "id": "deepseek/deepseek-v4-flash", "api": "anthropic", "context_window": 1000000 },
           { "id": "deepseek/deepseek-v4-flash-vision-exp", "context_window": 1000000 },
           { "id": "deepseek/deepseek-v4-flash-fast", "context_window": 1000000 },
-          { "id": "deepseek/deepseek-v4.1-flash", "context_window": 1000000, "tags": ["default", "small"] },
+          { "id": "deepseek/deepseek-v4.1-flash", "api": "anthropic", "context_window": 1000000, "tags": ["default", "small"] },
           { "id": "deepseek/deepseek-v4.1-flash-fast", "context_window": 1000000 },
           { "id": "deepseek/deepseek-v4.1-flash-ultrafast", "context_window": 1048576 },
           { "id": "moonshotai/Kimi-K3.1-Pro", "context_window": 1048576 },
-          { "id": "moonshotai/Kimi-K3", "context_window": 1000000 },
+          { "id": "moonshotai/Kimi-K3", "api": "anthropic", "context_window": 1000000 },
           { "id": "moonshotai/Kimi-K2.7-Code", "context_window": 256000 },
           { "id": "moonshotai/Kimi-K2.7-Code-Highspeed", "context_window": 262000 },
           { "id": "moonshotai/Kimi-K2.6", "context_window": 256000 },
           { "id": "moonshotai/Kimi-K2.5", "context_window": 256000 },
-          { "id": "z-ai/glm-5.3-flash", "context_window": 1048576 },
+          { "id": "z-ai/glm-5.3-flash", "api": "anthropic", "context_window": 1048576 },
           { "id": "z-ai/glm-5.3-flashx", "context_window": 1000000 },
+          { "id": "zai-org/GLM-5.4", "context_window": 1000000 },
           { "id": "zai-org/GLM-5.3", "context_window": 1000000 },
           { "id": "zai-org/GLM-5.2", "context_window": 1000000 },
           { "id": "zai-org/GLM-5.2-Fast", "context_window": 1000000 },
           { "id": "zai-org/GLM-5.1", "context_window": 200000 },
           { "id": "zai-org/GLM-5", "context_window": 200000 },
+          { "id": "minimax/minimax-m4", "context_window": 1000000 },
           { "id": "minimax/minimax-m3.1-flash", "context_window": 1000000 },
           { "id": "MiniMaxAI/MiniMax-M3", "context_window": 1000000 },
           { "id": "MiniMaxAI/MiniMax-M2.7", "context_window": 200000 },
@@ -252,7 +255,7 @@
           { "id": "Qwen/Qwen3.6-Max-Preview", "context_window": 200000 },
           { "id": "Qwen/Qwen3.6-Plus", "context_window": 200000 },
           { "id": "meituan/LongCat-2.0", "context_window": 1048576 },
-          { "id": "stepfun/Step-5-Preview", "context_window": 1000000 },
+          { "id": "stepfun/Step-5", "context_window": 1000000 },
           { "id": "stepfun/Step-3.7-Flash", "context_window": 256000 },
           { "id": "stepfun/Step-3.5-Flash", "context_window": 262144 },
           { "id": "tencent/hy3-paid", "context_window": 262144 },
@@ -274,8 +277,11 @@
           { "id": "thinkingmachines/inkling", "context_window": 256000 },
           { "id": "thinkingmachines/inkling-small", "context_window": 1000000 },
           { "id": "thinkingmachines/inkling-2-mini", "context_window": 1048576 },
-          { "id": "recursive/flint-v1.0:free", "context_window": 262144 },
+          { "id": "thinkingmachines/inkling-2-small", "context_window": 1000000 },
+          { "id": "recursive/flint-v1.1:free", "context_window": 262144 },
+          { "id": "reflection/beam-contributor:free", "context_window": 1048576 },
           { "id": "stealth/glyph-cluster:free", "context_window": 256000 },
+          { "id": "stealth/crux-alpha:free", "context_window": 1048576 },
           { "id": "inclusionai/ling-3.1-flash", "context_window": 262144 },
           { "id": "inclusionai/ling-3.1-flash-1019", "context_window": 1000000 },
           { "id": "meta/muse-spark-1.1", "context_window": 1048576 },
@@ -286,10 +292,14 @@
           { "id": "meta/muse-spark-open", "context_window": 1048576 },
           { "id": "meta/muse-wonder-1.0", "context_window": 1048576 },
           { "id": "meta/muse-ember", "context_window": 1048576 },
+          { "id": "meta/muse-ember-1.1", "context_window": 1048576 },
           { "id": "xai/grok-4.5", "context_window": 500000 },
           { "id": "xai/grok-4.6", "context_window": 500000 },
           { "id": "xai/grok-4.7", "context_window": 500000 },
-          { "id": "mistral/mistral-large-4", "context_window": 524288 }
+          { "id": "mistral/mistral-large-4", "context_window": 524288 },
+          { "id": "amazon/ergo-1.0", "api": "anthropic", "context_window": 1048576 },
+          { "id": "subquadratic/subq-savant-1.4", "context_window": 4194304 },
+          { "id": "subquadratic/subq-savant-1.4:free", "context_window": 4194304 }
         ]
       }
     }

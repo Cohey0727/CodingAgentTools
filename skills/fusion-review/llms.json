@@ -84,6 +84,14 @@
       "notes": "--agent plan で read-only"
     },
     {
+      "name": "minimax-m4-commandcode",
+      "label": "MiniMax M4 (Command Code)",
+      "enabled": false,
+      "schema": "stdin",
+      "command": "opencode run --model commandcode-openai/minimax/minimax-m4 --agent plan",
+      "notes": "--agent plan で read-only"
+    },
+    {
       "name": "glm-flash-commandcode",
       "label": "Zhipu AI GLM-5.3 Flash (Command Code)",
       "enabled": true,
