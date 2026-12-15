@@ -94,7 +94,7 @@
     {
       "name": "glm-flash-commandcode",
       "label": "Zhipu AI GLM-5.3 Flash (Command Code)",
-      "enabled": true,
+      "enabled": false,
       "schema": "stdin",
       "command": "opencode run --model commandcode-openai/z-ai/glm-5.3-flash --agent plan",
       "notes": "--agent plan で read-only"
