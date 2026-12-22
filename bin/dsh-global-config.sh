@@ -33,7 +33,9 @@ if [ -f "$OUT" ] && ! generated_here "$OUT"; then
 fi
 
 yaml_quote() { # <text> -> a single-quoted YAML scalar, which escapes nothing but '
-  printf "'%s'" "${1//\'/\'\'}"
+  # Through a variable: bash 3.2 keeps the backslashes of a quoted \'\'.
+  local q="'"
+  printf "'%s'" "${1//$q/$q$q}"
 }
 
 js_quote() { # <text> -> a double-quoted JavaScript string
