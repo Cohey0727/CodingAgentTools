@@ -8,7 +8,7 @@ One repo that generates the global config of three CLIs covering every provider 
 |---------|----------|----------|-----|----------------|
 | API Key | DeepSeek | `https://api.deepseek.com/anthropic` | anthropic | `deepseek-v4-pro` |
 | API Key | gtr (llama.cpp behind Cloudflare) | `https://gtr-halogen.spaghetti-monster.com` | openai | `default` |
-| API Key | Claude API | `https://api.anthropic.com` | anthropic | `claude-sonnet-5-5` |
+| API Key | Claude API | `https://api.anthropic.com` | anthropic | `claude-sonnet-5-6` |
 | Command Code | Command Code | `https://api.commandcode.ai/provider` | openai, and anthropic for Claude | `deepseek/deepseek-v4.1-flash` |
 
 `make setup` writes every provider into each CLI's global config, so a bare `opencode` gets them all under `/models`, a bare `pi` under `/model`, and so does `dsh web` — `dsh` has no default profile, so a bare `dsh` only answers `--profile <name> is required`.
