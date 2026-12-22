@@ -287,9 +287,7 @@
           { "id": "inclusionai/ling-3.1-flash-1019", "context_window": 1000000 },
           { "id": "meta/muse-spark-1.1", "context_window": 1048576 },
           { "id": "meta/muse-spark-1.2", "context_window": 1048576 },
-          { "id": "meta/muse-spark-1.2-contributor", "context_window": 1048576 },
           { "id": "meta/muse-spark-1.3", "context_window": 1048576 },
-          { "id": "meta/muse-spark-1.3-contributor", "context_window": 1048576 },
           { "id": "meta/muse-spark-open", "context_window": 1048576 },
           { "id": "meta/muse-wonder-1.0", "context_window": 1048576 },
           { "id": "meta/muse-ember", "context_window": 1048576 },
@@ -298,9 +296,10 @@
           { "id": "xai/grok-4.6", "context_window": 500000 },
           { "id": "xai/grok-4.7", "context_window": 500000 },
           { "id": "mistral/mistral-large-4", "context_window": 524288 },
+          { "id": "mistral/mistral-5-flash", "context_window": 1048576 },
+          { "id": "mistral/mistral-5-nano", "context_window": 1048576 },
           { "id": "amazon/ergo-1.0", "api": "anthropic", "context_window": 1048576 },
-          { "id": "subquadratic/subq-savant-1.4", "context_window": 4194304 },
-          { "id": "subquadratic/subq-savant-1.4:free", "context_window": 4194304 }
+          { "id": "subquadratic/subq-savant-1.4", "context_window": 4194304 }
         ]
       }
     }
