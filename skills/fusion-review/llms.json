@@ -68,6 +68,14 @@
       "notes": "--agent plan で read-only"
     },
     {
+      "name": "kimi-flash-go",
+      "label": "Kimi K3.2 Flash (OpenCode Go)",
+      "enabled": true,
+      "schema": "stdin",
+      "command": "opencode run --model opencode-go/kimi-k3.2-flash --agent plan",
+      "notes": "--agent plan で read-only"
+    },
+    {
       "name": "deepseek-commandcode",
       "label": "DeepSeek V4.1 Flash (Command Code)",
       "enabled": true,
@@ -102,7 +110,7 @@
     {
       "name": "mimo-pro-commandcode",
       "label": "MiMo-V2.6-Pro (Command Code)",
-      "enabled": true,
+      "enabled": false,
       "schema": "stdin",
       "command": "pi -p --model commandcode/xiaomi/mimo-v2.6-pro --tools read,grep,find,ls --no-mcp",
       "notes": "--tools read,grep,find,ls と --no-mcp で read-only"
