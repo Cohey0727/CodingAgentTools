@@ -418,6 +418,14 @@ provider does not count. A live estimate shows while a reply streams and the
 provider's own output count replaces it when the reply ends. Replies shorter
 than a couple of dozen tokens leave the last figure in place.
 
+### pi session ID
+
+`make setup` links `pi/extensions/session-affinity.ts` beside the dashboard. pi
+leaves its session ID out of compaction and branch summaries even where
+`compat.sendSessionAffinityHeaders` is on, and Command Code answers a request
+without one with 400 `session_id_required`. The extension adds the ID to every
+request to a model that has the switch on, and to no other.
+
 ### Claude Code dashboard
 
 `claude/mods/dashboard/` is a Claude Code mod: a plugin of function hooks that
@@ -751,10 +759,11 @@ an error rather than a label — `make setup` refuses to install until it is fix
 | `tags` | Which slots this model fills; see [Tags](#tags) |
 | `context_window`, `max_tokens` | **Required.** Every generated config carries them — pi otherwise assumes 128k / 16k, and OpenCode never compacts a session on a model without a context limit |
 | `reasoning`, `input` | Whether the model supports extended thinking (`true` or `false`, default `true`) and what it accepts (`["text"]` or `["text", "image"]`) |
-| `compat` | pi's per-model `compat` object, written to its `models.json` as-is. `{"forceAdaptiveThinking": true}` makes pi send `thinking.type: "adaptive"` with `output_config.effort`, which Claude 4.6 and later require |
+| `compat` | pi's per-model `compat` object, written to its `models.json` as-is. `{"forceAdaptiveThinking": true}` makes pi send `thinking.type: "adaptive"` with `output_config.effort`, which Claude 4.6 and later require. `{"sendSessionAffinityHeaders": true}` makes pi send its session ID as `x-session-affinity`, without which Command Code answers 400 `session_id_required` |
 
 `defaults` at the top level supplies any of these but `id`, `api` and `tags` to
-every model that does not set it itself.
+every model that does not set it itself. `compat` is merged key by key, so a
+model that sets one switch keeps the others from `defaults`.
 
 ### Provider fields
 

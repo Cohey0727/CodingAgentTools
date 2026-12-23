@@ -182,7 +182,10 @@
         "defaults": {
           "max_tokens": 32000,
           "reasoning": true,
-          "input": ["text"]
+          "input": ["text"],
+          // A request without a session ID answers 400 session_id_required, and
+          // pi sends one only with this on.
+          "compat": { "sendSessionAffinityHeaders": true }
         },
 
         "models": [

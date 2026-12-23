@@ -312,9 +312,11 @@ def load(name):
         input_kinds = merged.get("input", ["text"])
         if not isinstance(input_kinds, list) or not all(k in ("text", "image") for k in input_kinds):
             raise ConfigError(f"{at}: input must be an array of \"text\" / \"image\"")
-        compat = merged.get("compat", {})
-        if not isinstance(compat, dict):
-            raise ConfigError(f"{at}: compat must be an object")
+        compat = {}
+        for level in (defaults.get("compat", {}), entry.get("compat", {})):
+            if not isinstance(level, dict):
+                raise ConfigError(f"{at}: compat must be an object")
+            compat.update(level)
         model = {
             "id": model_id,
             "api": _api(at, merged.get("api", api)),
