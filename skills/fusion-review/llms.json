@@ -70,7 +70,7 @@
     {
       "name": "kimi-flash-go",
       "label": "Kimi K3.2 Flash (OpenCode Go)",
-      "enabled": true,
+      "enabled": false,
       "schema": "stdin",
       "command": "opencode run --model opencode-go/kimi-k3.2-flash --agent plan",
       "notes": "--agent plan で read-only"
